@@ -1,0 +1,19 @@
+{
+  "name": "adam-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "محرر PDF مخصص باللغة العربية",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "electron": "^35.1.5",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}
