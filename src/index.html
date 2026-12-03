@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>adam PDF</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-titlebar">
+      <div class="quick-menu">
+        <button id="openButton" class="app-menu" title="ملف">ملف</button>
+        <span class="app-logo">A</span>
+        <strong id="documentTitle">adam PDF</strong>
+        <span id="documentMeta" class="document-meta">لا يوجد ملف مفتوح</span>
+      </div>
+      <span id="status" class="status">لا يوجد ملف مفتوح</span>
+      <div class="window-actions"><span>—</span><span>□</span><span>×</span></div>
+    </header>
+
+    <nav class="ribbon" aria-label="أشرطة الأدوات">
+      <div class="tabs">
+        <button class="tab active" data-tab="home" aria-selected="true">الرئيسية</button>
+        <button class="tab" data-tab="edit" aria-selected="false">تعديل</button>
+        <button class="tab" data-tab="pages" aria-selected="false">تنظيم الصفحات</button>
+        <button class="tab" data-tab="comments" aria-selected="false">تعليقات</button>
+      </div>
+      <div class="ribbon-tools" role="toolbar" aria-label="أدوات المستند">
+        <button id="toggleTextButton" data-tools="edit comments" disabled><b>إضافة نص</b></button>
+        <button id="imageButton" data-tools="edit comments" disabled><b>صورة / ختم</b></button>
+        <button id="highlightButton" data-tools="comments" disabled><b>تمييز</b></button>
+        <button id="shapeButton" data-tools="edit comments" disabled><b>مربع / خط</b></button>
+        <button id="redactButton" data-tools="edit" disabled><b>حجب بصري</b></button>
+        <button id="rotateLeftButton" data-tools="pages" disabled><b>تدوير يسار</b></button>
+        <button id="rotateRightButton" data-tools="pages" disabled><b>تدوير يمين</b></button>
+        <button id="mergeButton" data-tools="home pages"><b>دمج ملفات</b></button>
+        <button id="deleteButton" data-tools="pages" disabled><b>حذف الصفحة</b></button>
+        <button id="moveUpButton" data-tools="pages" disabled><b>تحريك للأمام</b></button>
+        <button id="moveDownButton" data-tools="pages" disabled><b>تحريك للخلف</b></button>
+        <button id="extractButton" data-tools="pages" disabled><b>استخراج</b></button>
+        <button id="saveButton" data-tools="home" disabled><b>حفظ نسخة</b></button>
+      </div>
+    </nav>
+
+    <aside class="left-tools" aria-label="شريط الأدوات الجانبي">
+      <button class="tool active" title="اختيار">↖</button>
+      <button id="previewButton" class="tool" title="معاينة" disabled>▣</button>
+      <button id="zoomInButton" class="tool" title="تكبير" disabled>＋</button>
+      <button id="zoomOutButton" class="tool" title="تصغير" disabled>−</button>
+    </aside>
+
+    <main>
+
+      <section id="textPanel" class="text-panel" hidden>
+        <label>
+          النص
+          <input id="textContent" type="text" value="النص العربي" />
+        </label>
+        <label>
+          الحجم
+          <input id="textSize" type="number" min="8" max="72" value="24" />
+        </label>
+        <label>
+          اللون
+          <input id="textColor" type="color" value="#172033" />
+        </label>
+        <label>
+          أفقي %
+          <input id="textX" type="number" min="0" max="100" value="10" />
+        </label>
+        <label>
+          رأسي %
+          <input id="textY" type="number" min="0" max="100" value="10" />
+        </label>
+        <button id="addTextButton" class="primary">إضافة للنهاية</button>
+      </section>
+
+      <section id="editPanel" class="edit-panel" hidden>
+        <strong id="editPanelTitle">إضافة تعديل</strong>
+        <label>
+          النوع
+          <select id="editShapeType">
+            <option value="rectangle">مربع</option>
+            <option value="line">خط</option>
+          </select>
+        </label>
+        <label>
+          أفقي %
+          <input id="editX" type="number" min="0" max="100" value="10" />
+        </label>
+        <label>
+          رأسي %
+          <input id="editY" type="number" min="0" max="100" value="10" />
+        </label>
+        <label>
+          عرض %
+          <input id="editWidth" type="number" min="5" max="100" value="30" />
+        </label>
+        <label>
+          الارتفاع %
+          <input id="editHeight" type="number" min="5" max="100" value="10" />
+        </label>
+        <button id="addEditButton" class="primary">إضافة للصفحة</button>
+      </section>
+
+      <section id="emptyState" class="empty-state">
+        <div class="empty-icon">PDF</div>
+        <h2>افتح ملف PDF لتعديل صفحاته</h2>
+        <p>الملف الأصلي يبقى دون تغيير، ويتم حفظ التعديلات في نسخة PDF جديدة.</p>
+        <button id="emptyOpenButton" class="primary">اختيار ملف</button>
+      </section>
+
+      <section id="workspace" class="workspace" hidden>
+        <div id="pagePreview" class="page-preview" role="region" aria-label="معاينة PDF كاملة">
+          <canvas id="pdfCanvas"></canvas>
+        </div>
+        <aside id="pages" class="pages" aria-label="صفحات PDF"></aside>
+      </section>
+    </main>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
